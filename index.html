@@ -64,6 +64,23 @@ footer{text-align:center;padding:30px 10px;color:#a17c91;font-size:.9rem}
 @keyframes butterflyFly{0%{transform:translate(-10vw,75vh) rotate(-12deg)}25%{transform:translate(30vw,55vh) rotate(15deg)}50%{transform:translate(65vw,30vh) rotate(-10deg)}75%{transform:translate(85vw,60vh) rotate(18deg)}100%{transform:translate(110vw,20vh) rotate(-12deg)}}
 @media(max-width:480px){main{width:min(100% - 20px,780px)}.affirmations{gap:9px}.tile{font-size:.85rem;padding:14px 8px}section{border-radius:23px}.sparkle{font-size:1.1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+#bubble-arena{height:245px;position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(145deg,#fff0f7,#f0f8ff);border:1px dashed #efb4cc;margin-top:12px;touch-action:manipulation}
+.game-hint{position:absolute;inset:0;display:grid;place-items:center;color:#b58aa2}
+.bubble{position:absolute;border:1px solid #ffffffc9;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 8%,#ffd3e4 24%,#ff91bb99 75%);box-shadow:inset -5px -7px 14px #e66e9b33,0 5px 12px #eaa2c244;cursor:pointer;animation:bubbleFloat 3.5s ease-in-out infinite alternate;display:grid;place-items:center;font-size:1.1rem;user-select:none}
+@keyframes bubbleFloat{to{transform:translateY(-15px) translateX(8px)}}
+.bubble.pop{animation:bubblePop .22s ease forwards;pointer-events:none}
+@keyframes bubblePop{to{transform:scale(1.8);opacity:0}}
+.game-win{display:none;margin-top:16px;padding:20px;border-radius:20px;background:linear-gradient(135deg,#fff0f6,#fff8df);animation:pop .5s ease}
+.game-win.show{display:block}
+.gift-button{width:130px;height:130px;border:0;border-radius:28px;background:linear-gradient(145deg,#fff0f6,#ffe1ed);box-shadow:0 12px 28px #e9a2bd55;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:.25s;animation:giftWiggle 2.5s ease-in-out infinite}
+.gift-button span{font-size:4rem}
+.gift-button small{color:#a65b7e;font-weight:800}
+.gift-button:hover{transform:translateY(-5px) rotate(-4deg) scale(1.04)}
+@keyframes giftWiggle{0%,88%,100%{rotate:0deg}91%{rotate:7deg}95%{rotate:-7deg}}
+.gift-note{display:none;margin:20px auto 0;max-width:500px;padding:22px;border-radius:20px;background:#fff4f8;line-height:1.8;animation:pop .5s ease}
+.gift-note.show{display:block}
+
 </style>
 </head>
 <body>
@@ -131,6 +148,39 @@ footer{text-align:center;padding:30px 10px;color:#a17c91;font-size:.9rem}
   <p style="margin-top:22px">You don't have to bloom every day. Even flowers need rainy days. 🌦️</p>
 </section>
 
+
+<section class="center" id="bubble-game">
+  <h2>A little bubble-pop game 🫧</h2>
+  <p>Tap the floating bubbles before they disappear. Pop 7 and unlock a tiny celebration!</p>
+  <div style="display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0">
+    <strong id="bubbleScore" style="color:#c65380">Popped: 0 / 7</strong>
+    <button class="btn" id="startGame" type="button">Start the fun 🎈</button>
+  </div>
+  <div id="bubbleArena" aria-label="Bubble popping game area">
+    <div class="game-hint">Your happy bubbles will appear here ✨</div>
+  </div>
+  <div id="gameWin" class="game-win" aria-live="polite">
+    <div style="font-size:2.5rem">🎉🌈🦋</div>
+    <h2>You did it, sunshine!</h2>
+    <p>You deserve little moments of joy, today and every day. 💗</p>
+    <button class="btn" id="playAgain" type="button">Play again 💞</button>
+  </div>
+</section>
+
+<section class="center" id="mystery-gift">
+  <h2>A mystery gift, just for you 🎀</h2>
+  <p>There is a little note hiding inside. Tap the gift to open it.</p>
+  <button class="gift-button" id="giftButton" type="button" aria-label="Open your mystery gift">
+    <span id="giftEmoji">🎁</span>
+    <small>tap to open</small>
+  </button>
+  <div id="giftNote" class="gift-note" aria-live="polite">
+    <div style="font-size:2rem">💌</div>
+    <p>Dear sunshine, never let one difficult chapter make you forget how beautiful the whole story can become. You are worthy of gentle love, peaceful days, and a thousand reasons to smile. 🌷</p>
+    <strong>Keep shining, at your own pace. ✨</strong>
+  </div>
+</section>
+
 <footer>Made with a little <span class="heart">♥</span> to remind you: brighter days are still ahead. 🌈</footer>
 </main>
 <script>
@@ -174,6 +224,63 @@ function petal(){
 }
 function flowerBurst(n){for(let i=0;i<n;i++)setTimeout(petal,i*45)}
 setInterval(petal,1050);
+
+// Bubble popping mini-game
+const arena = document.getElementById('bubbleArena');
+const scoreLabel = document.getElementById('bubbleScore');
+const winPanel = document.getElementById('gameWin');
+let popped = 0, gameActive = false, spawnTimer = null;
+function spawnBubble(){
+  if(!gameActive) return;
+  const bubble = document.createElement('button');
+  bubble.type = 'button';
+  bubble.className = 'bubble';
+  bubble.setAttribute('aria-label','Pop bubble');
+  const size = 42 + Math.random()*30;
+  bubble.style.width = size+'px';
+  bubble.style.height = size+'px';
+  bubble.style.left = Math.random()*(arena.clientWidth-size)+'px';
+  bubble.style.top = (20+Math.random()*(arena.clientHeight-size-20))+'px';
+  bubble.textContent = ['💗','✨','🌸','⭐'][Math.floor(Math.random()*4)];
+  bubble.addEventListener('click',()=>{
+    if(!gameActive || bubble.classList.contains('pop')) return;
+    bubble.classList.add('pop');
+    popped++;
+    scoreLabel.textContent = `Popped: ${popped} / 7`;
+    flowerBurst(3);
+    setTimeout(()=>bubble.remove(),220);
+    if(popped >= 7){
+      gameActive = false;
+      clearInterval(spawnTimer);
+      setTimeout(()=>winPanel.classList.add('show'),250);
+      flowerBurst(28);
+    }
+  });
+  arena.appendChild(bubble);
+  setTimeout(()=>{if(bubble.isConnected)bubble.remove()},4200);
+}
+function startBubbleGame(){
+  popped=0; gameActive=true;
+  scoreLabel.textContent='Popped: 0 / 7';
+  winPanel.classList.remove('show');
+  arena.innerHTML='';
+  clearInterval(spawnTimer);
+  for(let i=0;i<4;i++)spawnBubble();
+  spawnTimer=setInterval(()=>{if(arena.querySelectorAll('.bubble').length<6)spawnBubble()},650);
+}
+document.getElementById('startGame').addEventListener('click',startBubbleGame);
+document.getElementById('playAgain').addEventListener('click',startBubbleGame);
+
+// Mystery gift opens a personal note and a burst of confetti-like petals.
+document.getElementById('giftButton').addEventListener('click',()=>{
+  const note=document.getElementById('giftNote');
+  note.classList.add('show');
+  document.getElementById('giftEmoji').textContent='💝';
+  document.getElementById('giftButton').querySelector('small').textContent='a little love for you';
+  flowerBurst(32);
+  note.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
 </script>
 </body>
 </html>
