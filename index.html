@@ -1,0 +1,2488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Ep. 16: Her Glow-Up Era ✨ | Seoul &amp; BMW M4</title>
+    <!-- Three.js WebGL Engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+      /* ==========================================================================
+           MIDNIGHT-SEOUL & NEON-PASTEL GLASSMORPHISM DESIGN SYSTEM
+           Self-contained CSS (zero external CSS dependencies for GitHub/Mobile)
+           ========================================================================== */
+      :root {
+        --bg-void: #090a14;
+        --bg-card: rgba(16, 19, 36, 0.82);
+        --border-glass: rgba(255, 255, 255, 0.11);
+        --cyan: #00f0ff;
+        --coral: #ff2a5f;
+        --gold: #ffd166;
+        --lavender: #b589ff;
+        --m-blue: #0066b1;
+        --m-navy: #1e3a8a;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background: radial-gradient(
+          circle at 18% 0%,
+          #23133b 0%,
+          #0d1021 48%,
+          var(--bg-void) 100%
+        );
+        color: var(--text-main);
+        min-height: 100vh;
+        overflow-x: hidden;
+        padding-bottom: 88px;
+      }
+
+      /* Full-Screen Confetti & Sparkle Overlay Canvas */
+      #fxCanvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 999;
+      }
+
+      /* BMW M-Sport Tricolor Accent Strip */
+      .m-stripe {
+        height: 3px;
+        width: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--m-blue) 0%,
+          var(--m-blue) 33.3%,
+          var(--m-navy) 33.3%,
+          var(--m-navy) 66.6%,
+          var(--coral) 66.6%,
+          var(--coral) 100%
+        );
+      }
+
+      /* Sticky Top Header */
+      .top-bar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(9, 10, 20, 0.88);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border-glass);
+      }
+
+      .top-bar-inner {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .brand-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .roundel {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 2px solid #e2e8f0;
+        background: #020617;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        padding: 5px;
+        gap: 1px;
+        box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
+        flex-shrink: 0;
+      }
+
+      .roundel span:nth-child(1),
+      .roundel span:nth-child(4) {
+        background: var(--cyan);
+        border-radius: 2px;
+      }
+
+      .roundel span:nth-child(2),
+      .roundel span:nth-child(3) {
+        background: #ffffff;
+        border-radius: 2px;
+      }
+
+      .brand-sub {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--lavender);
+        display: block;
+      }
+
+      .brand-title {
+        font-size: 14px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Mobile-First Centered Container */
+      .app-shell {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 14px 14px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      /* Glass Card Container */
+      .glass-card {
+        background: var(--bg-card);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--border-glass);
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow:
+          0 16px 38px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .eyebrow {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .sec-title {
+        font-size: 19px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        margin-top: 2px;
+        color: #ffffff;
+      }
+
+      .sec-desc {
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      /* Tactile Button System */
+      .btn {
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 800;
+        transition:
+          transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.2s ease,
+          background 0.2s ease;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .btn:active,
+      .btn.is-pressed {
+        transform: scale(0.94) translateY(1px);
+      }
+
+      .btn-celebrate {
+        background: linear-gradient(135deg, var(--coral), #ff5e84, var(--gold));
+        color: #090a14;
+        padding: 8px 13px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 900;
+        box-shadow: 0 4px 16px rgba(255, 42, 95, 0.4);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .btn-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(30, 41, 59, 0.9);
+        border: 1px solid var(--border-glass);
+        color: var(--cyan);
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ==========================================================================
+           SECTION 1: HERO BANNER (AGE 19 GLOW-UP)
+           ========================================================================== */
+      .hero-glow-orb {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        filter: blur(42px);
+        pointer-events: none;
+        opacity: 0.35;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(255, 42, 95, 0.14);
+        border: 1px solid rgba(255, 42, 95, 0.45);
+        color: #ff85a2;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .pulse-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--coral);
+        box-shadow: 0 0 8px var(--coral);
+        animation: pulseAnim 1.4s infinite;
+      }
+
+      @keyframes pulseAnim {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.6);
+          opacity: 0.4;
+        }
+      }
+
+      .hero-heading {
+        font-size: 24px;
+        line-height: 1.2;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+
+      .grad-text {
+        background: linear-gradient(
+          90deg,
+          var(--cyan),
+          var(--lavender),
+          var(--gold)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .vibe-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 14px;
+      }
+
+      .vibe-chip {
+        padding: 7px 12px;
+        border-radius: 12px;
+        background: rgba(30, 41, 59, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #e2e8f0;
+        font-size: 11.5px;
+        font-weight: 700;
+      }
+
+      .vibe-chip.active {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 240, 255, 0.22),
+          rgba(181, 137, 255, 0.25)
+        );
+        border-color: var(--cyan);
+        color: #ffffff;
+        box-shadow: 0 0 14px rgba(0, 240, 255, 0.22);
+      }
+
+      /* ==========================================================================
+           SECTION 2: 3D BMW M4 COMPETITION VIEWPORT
+           ========================================================================== */
+      .viewport-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .speed-box {
+        text-align: right;
+        background: rgba(9, 10, 20, 0.75);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        padding: 5px 10px;
+        border-radius: 12px;
+      }
+
+      .speed-label {
+        font-size: 9px;
+        font-weight: 800;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        display: block;
+      }
+
+      .speed-val {
+        font-size: 14px;
+        font-weight: 900;
+        color: var(--cyan);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .bmw-stage {
+        position: relative;
+        width: 100%;
+        height: 275px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 240, 255, 0.28);
+        background: #060812;
+        touch-action: none;
+      }
+
+      #bmw3dCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .hud-pill-top {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(9, 10, 20, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        font-size: 10.5px;
+        font-weight: 800;
+        color: var(--gold);
+        backdrop-filter: blur(8px);
+        pointer-events: none;
+      }
+
+      .hud-hint-bottom {
+        position: absolute;
+        bottom: 8px;
+        right: 10px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        background: rgba(9, 10, 20, 0.72);
+        font-size: 10px;
+        font-weight: 700;
+        color: #cbd5e1;
+        pointer-events: none;
+      }
+
+      /* Metallic Paint Swatches */
+      .paint-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 8px 10px;
+        border-radius: 14px;
+        background: rgba(9, 10, 20, 0.65);
+        border: 1px solid var(--border-glass);
+      }
+
+      .paint-label {
+        font-size: 11px;
+        font-weight: 800;
+        color: #cbd5e1;
+      }
+
+      .swatches {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .swatch {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      .swatch.active {
+        transform: scale(1.18);
+        border-color: #ffffff;
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
+      }
+
+      /* Camera Presets Row */
+      .cam-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        margin-top: 10px;
+      }
+
+      .cam-btn {
+        padding: 8px 6px;
+        border-radius: 12px;
+        background: rgba(30, 41, 59, 0.75);
+        border: 1px solid var(--border-glass);
+        color: #cbd5e1;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .cam-btn.active {
+        background: rgba(0, 240, 255, 0.16);
+        border-color: var(--cyan);
+        color: var(--cyan);
+      }
+
+      /* Action Controls Row */
+      .car-controls {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .ctrl-btn {
+        padding: 10px 6px;
+        border-radius: 15px;
+        background: rgba(23, 28, 52, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+      }
+
+      .ctrl-btn .ico {
+        font-size: 17px;
+      }
+
+      .ctrl-boost {
+        background: linear-gradient(135deg, #0066b1, #00c6ff, var(--coral));
+        border: none;
+        color: #ffffff;
+        box-shadow: 0 6px 20px rgba(0, 240, 255, 0.28);
+      }
+
+      .ctrl-boost.boosting {
+        box-shadow:
+          0 0 28px rgba(0, 240, 255, 0.8),
+          0 0 42px rgba(255, 42, 95, 0.6);
+      }
+
+      /* ==========================================================================
+           SECTION 3: K-DRAMA EPISODE 16 DIRECTOR'S CUT & CLAPPERBOARD
+           ========================================================================== */
+      .clapperboard {
+        margin-top: 12px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: #0b0e1c;
+        cursor: pointer;
+      }
+
+      .clapper-top {
+        height: 22px;
+        background: repeating-linear-gradient(
+          130deg,
+          #f8fafc 0px,
+          #f8fafc 14px,
+          #111827 14px,
+          #111827 28px
+        );
+        border-bottom: 2px solid #334155;
+        transform-origin: left bottom;
+      }
+
+      @keyframes clapperSnap {
+        0% {
+          transform: rotate(-18deg);
+        }
+        45% {
+          transform: rotate(0deg);
+        }
+        68% {
+          transform: rotate(-5deg);
+        }
+        100% {
+          transform: rotate(0deg);
+        }
+      }
+
+      .clapper-top.snap {
+        animation: clapperSnap 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .clapper-body {
+        padding: 13px 14px;
+      }
+
+      .clapper-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        color: var(--cyan);
+        margin-bottom: 6px;
+      }
+
+      .clapper-quote {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.45;
+        color: #ffffff;
+      }
+
+      .clapper-sub {
+        margin-top: 7px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--gold);
+      }
+
+      .ep-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: 12px;
+      }
+
+      .ep-card {
+        padding: 11px;
+        border-radius: 15px;
+        background: rgba(26, 31, 56, 0.85);
+        border: 1px solid var(--border-glass);
+        text-align: left;
+        color: #f8fafc;
+      }
+
+      .ep-card.active {
+        background: linear-gradient(
+          145deg,
+          rgba(181, 137, 255, 0.24),
+          rgba(255, 42, 95, 0.2)
+        );
+        border-color: var(--lavender);
+      }
+
+      .ep-card-title {
+        display: block;
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 3px;
+      }
+
+      .ep-card-sub {
+        display: block;
+        font-size: 10.5px;
+        color: var(--text-muted);
+      }
+
+      /* ==========================================================================
+           SECTION 4: "RUN OVER THE RED FLAGS" STRESS-BUSTER MINI-GAME
+           ========================================================================== */
+      .game-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .queen-score {
+        padding: 6px 11px;
+        border-radius: 12px;
+        background: rgba(255, 209, 102, 0.15);
+        border: 1px solid rgba(255, 209, 102, 0.45);
+        color: var(--gold);
+        font-size: 11.5px;
+        font-weight: 900;
+      }
+
+      .game-canvas-wrap {
+        position: relative;
+        width: 100%;
+        height: 220px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 42, 95, 0.35);
+        background: #070913;
+        touch-action: none;
+      }
+
+      #redFlagCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .lane-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .lane-btn {
+        padding: 11px;
+        border-radius: 14px;
+        background: rgba(30, 41, 59, 0.9);
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        color: var(--cyan);
+        font-size: 12.5px;
+        font-weight: 900;
+      }
+
+      /* ==========================================================================
+           SECTION 5: SEOUL OST & M4 EXHAUST SOUNDBOARD
+           ========================================================================== */
+      .ost-banner {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 13px;
+        background: rgba(9, 10, 20, 0.85);
+        border: 1px solid rgba(181, 137, 255, 0.35);
+        font-size: 12px;
+        font-weight: 700;
+        color: #e9d5ff;
+        text-align: center;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .pad-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 11px;
+      }
+
+      .sound-pad {
+        height: 76px;
+        border-radius: 16px;
+        padding: 8px 6px;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        font-size: 11px;
+        font-weight: 800;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      }
+
+      .sound-pad .p-ico {
+        font-size: 20px;
+      }
+
+      /* ==========================================================================
+           SECTION 6: VIP SEOUL BOARDING PASS / FUTURE FORECAST CARD
+           ========================================================================== */
+      .boarding-pass {
+        margin-top: 12px;
+        border-radius: 18px;
+        background: linear-gradient(
+          135deg,
+          rgba(24, 29, 58, 0.95),
+          rgba(14, 18, 36, 0.98)
+        );
+        border: 1px dashed rgba(255, 209, 102, 0.55);
+        padding: 15px;
+        position: relative;
+      }
+
+      .bp-route {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+      }
+
+      .bp-code {
+        font-size: 20px;
+        font-weight: 900;
+        color: #ffffff;
+        letter-spacing: 0.04em;
+      }
+
+      .bp-city {
+        font-size: 10px;
+        color: var(--text-muted);
+        font-weight: 700;
+      }
+
+      .bp-plane {
+        color: var(--gold);
+        font-size: 16px;
+        font-weight: 900;
+      }
+
+      .bp-reveal {
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 13px;
+        background: rgba(9, 10, 20, 0.78);
+        border: 1px solid rgba(0, 240, 255, 0.25);
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: #f1f5f9;
+        font-weight: 600;
+      }
+
+      .btn-reveal-pass {
+        width: 100%;
+        margin-top: 11px;
+        padding: 11px;
+        border-radius: 13px;
+        background: linear-gradient(
+          90deg,
+          var(--cyan),
+          var(--lavender),
+          var(--gold)
+        );
+        color: #090a14;
+        font-size: 12.5px;
+        font-weight: 900;
+      }
+
+      /* Bottom Floating Navigation Bar */
+      .bottom-nav {
+        position: fixed;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 60;
+        width: calc(100% - 28px);
+        max-width: 452px;
+        background: rgba(11, 14, 28, 0.92);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        padding: 7px 10px;
+        display: flex;
+        justify-content: space-around;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: #cbd5e1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        font-size: 10px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      .nav-link span:first-child {
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Full-Screen Firework & Confetti Canvas -->
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Sticky Header -->
+    <header class="top-bar">
+      <div class="m-stripe"></div>
+      <div class="top-bar-inner">
+        <div class="brand-wrap">
+          <div class="roundel" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <span class="brand-sub">Seoul Night // Ep. 16</span>
+            <span class="brand-title">HER GLOW-UP ERA ✨</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button
+            id="celebrateBtn"
+            class="btn btn-celebrate"
+            title="Launch Celebration Fireworks"
+          >
+            <span>🎆</span>
+            <span>Celebrate Her</span>
+          </button>
+          <button
+            id="audioToggleBtn"
+            class="btn btn-icon"
+            aria-label="Toggle Sound"
+          >
+            🔊
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Mobile-First Container -->
+    <main class="app-shell">
+      <!-- ======================================================================
+             1. HERO: 19 & UNSTOPPABLE COMEBACK BANNER
+             ====================================================================== -->
+      <section class="glass-card">
+        <div
+          class="hero-glow-orb"
+          style="background: var(--coral); top: -45px; right: -35px"
+        ></div>
+        <div
+          class="hero-glow-orb"
+          style="background: var(--cyan); bottom: -45px; left: -35px"
+        ></div>
+
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>19 &amp; ICONIC • SEASON FINALE</span>
+        </div>
+
+        <h1 class="hero-heading">
+          Plot Twist: Your
+          <span class="grad-text">Main Character Era</span> Just Started
+        </h1>
+
+        <p class="sec-desc">
+          At 19, you don't chase the wrong script—you take the keys to the M4,
+          turn up the Seoul night OST, and watch everything better line up for
+          you.
+        </p>
+
+        <div class="vibe-chips" id="vibeChips">
+          <button
+            class="btn vibe-chip active"
+            data-msg="CEO of Her Own Glow-Up 👑"
+          >
+            CEO of Glow-Up 👑
+          </button>
+          <button
+            class="btn vibe-chip"
+            data-msg="Midnight Han River Cruiser 🏎️"
+          >
+            Han River Cruiser 🏎️
+          </button>
+          <button class="btn vibe-chip" data-msg="Zero Bad Vibes Allowed ✨">
+            Zero Bad Vibes ✨
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+             2. INTERACTIVE 3D BMW M4 COMPETITION (THREE.JS WEBGL)
+             ====================================================================== -->
+      <section id="sec-bmw" class="glass-card">
+        <div class="viewport-header">
+          <div>
+            <span class="eyebrow" style="color: var(--cyan)"
+              >3D M-Motorsport Studio</span
+            >
+            <h2 class="sec-title">BMW M4 Competition 🏎️</h2>
+          </div>
+          <div class="speed-box">
+            <span class="speed-label">Speed</span>
+            <span id="bmwSpeedText" class="speed-val">124 KM/H</span>
+          </div>
+        </div>
+
+        <!-- 3D WebGL Canvas Stage -->
+        <div class="bmw-stage">
+          <canvas id="bmw3dCanvas"></canvas>
+          <div id="bmwHudStatus" class="hud-pill-top">
+            ✨ Han River Night Cruise
+          </div>
+          <div class="hud-hint-bottom">👆 Drag 360°</div>
+        </div>
+
+        <!-- Metallic Clearcoat Paint Customizer -->
+        <div class="paint-bar">
+          <span class="paint-label" id="paintNameLabel"
+            >🎨 Sao Paulo Yellow</span
+          >
+          <div class="swatches" id="paintSwatches">
+            <button
+              class="swatch active"
+              data-color="#e5e619"
+              data-name="Sao Paulo Yellow"
+              style="background: #e5e619"
+              aria-label="Sao Paulo Yellow"
+            ></button>
+            <button
+              class="swatch"
+              data-color="#0080ff"
+              data-name="Portimao Blue"
+              style="background: #0080ff"
+              aria-label="Portimao Blue"
+            ></button>
+            <button
+              class="swatch"
+              data-color="#059669"
+              data-name="Isle of Man Green"
+              style="background: #059669"
+              aria-label="Isle of Man Green"
+            ></button>
+            <button
+              class="swatch"
+              data-color="#f8fafc"
+              data-name="Alpine White"
+              style="background: #f8fafc"
+              aria-label="Alpine White"
+            ></button>
+            <button
+              class="swatch"
+              data-color="#e11d48"
+              data-name="Toronto Red"
+              style="background: #e11d48"
+              aria-label="Toronto Red"
+            ></button>
+          </div>
+        </div>
+
+        <!-- Camera Angle Presets -->
+        <div class="cam-row">
+          <button class="btn cam-btn active" data-cam="cruise">
+            🌃 Han River
+          </button>
+          <button class="btn cam-btn" data-cam="showroom">🔄 360° Spin</button>
+          <button class="btn cam-btn" data-cam="low">🎬 Low Hero</button>
+        </div>
+
+        <!-- Interactive Car Controls -->
+        <div class="car-controls">
+          <button id="btnHeadlights" class="btn ctrl-btn">
+            <span class="ico">💡</span>
+            <span>Angel Eyes</span>
+          </button>
+          <button id="btnMBoost" class="btn ctrl-btn ctrl-boost">
+            <span class="ico">🔥</span>
+            <span>HOLD M-BOOST</span>
+          </button>
+          <button id="btnDriftDonut" class="btn ctrl-btn">
+            <span class="ico">🌀</span>
+            <span>Drift Spin</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+             3. K-DRAMA EPISODE 16 DIRECTOR'S CUT & CLAPPERBOARD
+             ====================================================================== -->
+      <section id="sec-kdrama" class="glass-card">
+        <span class="eyebrow" style="color: var(--lavender)"
+          >Seoul Studio • Director's Cut</span
+        >
+        <h2 class="sec-title">Episode 16: Her Comeback 🎬</h2>
+        <p class="sec-desc">
+          Tap the clapperboard or choose your scene to drop the soundtrack:
+        </p>
+
+        <!-- Interactive Clapperboard -->
+        <div
+          id="clapperBox"
+          class="clapperboard"
+          role="button"
+          tabindex="0"
+          aria-label="Snap K-Drama Clapperboard"
+        >
+          <div id="clapperArm" class="clapper-top"></div>
+          <div class="clapper-body">
+            <div class="clapper-meta">
+              <span id="clapSceneTag">SCENE 16 • TAKE 1</span>
+              <span>HER MAIN CHARACTER ERA</span>
+            </div>
+            <p id="clapDialogue" class="clapper-quote">
+              "The universe didn't take anything away—it just cleared the front
+              seat for someone who actually deserves your smile."
+            </p>
+            <p id="clapAction" class="clapper-sub">
+              ✨ Cue Seoul piano OST &amp; step out like a Chaebol heiress.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Tappable K-Drama Scene Cards -->
+        <div class="ep-grid" id="epGrid">
+          <button class="btn ep-card active" data-ep="0">
+            <span class="ep-card-title">👑 Ep. 16: Chaebol Glow-Up</span>
+            <span class="ep-card-sub"
+              >Stepping out stronger, zero looking back</span
+            >
+          </button>
+          <button class="btn ep-card" data-ep="1">
+            <span class="ep-card-title">🗼 Midnight Namsan Drive</span>
+            <span class="ep-card-sub"
+              >Windows down, favorite playlist, pure freedom</span
+            >
+          </button>
+          <button class="btn ep-card" data-ep="2">
+            <span class="ep-card-title">⚡ Plot Twist: Upgrade</span>
+            <span class="ep-card-sub"
+              >Clearing space for the real lead role</span
+            >
+          </button>
+          <button class="btn ep-card" data-ep="3">
+            <span class="ep-card-title">🍓 Gangnam Cafe Treat</span>
+            <span class="ep-card-sub"
+              >Iced vanilla latte &amp; treating yourself right</span
+            >
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+             4. "RUN OVER THE RED FLAGS" STRESS-BUSTER MINI-GAME
+             ====================================================================== -->
+      <section id="sec-game" class="glass-card">
+        <div class="game-top">
+          <div>
+            <span class="eyebrow" style="color: var(--coral)"
+              >M-Power Stress Buster</span
+            >
+            <h2 class="sec-title">Run Over the Red Flags 💥</h2>
+          </div>
+          <div class="queen-score">👑 <span id="queenPoints">0</span> PTS</div>
+        </div>
+        <p class="sec-desc" style="margin-bottom: 10px">
+          Steer your M4 to smash through
+          <strong>Red Flags, Overthinking &amp; 2 AM Tears</strong> into golden
+          sparks!
+        </p>
+
+        <div class="game-canvas-wrap">
+          <canvas id="redFlagCanvas"></canvas>
+        </div>
+
+        <div class="lane-controls">
+          <button id="steerLeftBtn" class="btn lane-btn">⬅️ Drift Left</button>
+          <button id="steerRightBtn" class="btn lane-btn">
+            Drift Right ➡️
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+             5. SEOUL OST & M4 EXHAUST SOUNDBOARD
+             ====================================================================== -->
+      <section id="sec-ost" class="glass-card">
+        <span class="eyebrow" style="color: var(--gold)"
+          >Cinematic Audio Deck</span
+        >
+        <h2 class="sec-title">Seoul OST &amp; M4 Exhaust 🎹</h2>
+        <p class="sec-desc">
+          Tap any pad for custom Web Audio chimes, revs &amp; confidence boosts:
+        </p>
+
+        <div id="ostDisplay" class="ost-banner">
+          Tap a sound pad to drop the beat &amp; boost your mood 🎧
+        </div>
+
+        <div class="pad-grid">
+          <button
+            class="btn sound-pad"
+            data-sound="piano"
+            style="background: linear-gradient(135deg, #6d28d9, #a855f7)"
+          >
+            <span class="p-ico">🎹</span>
+            <span>K-Drama OST</span>
+          </button>
+          <button
+            class="btn sound-pad"
+            data-sound="coldstart"
+            style="background: linear-gradient(135deg, #0369a1, #00c6ff)"
+          >
+            <span class="p-ico">🏎️</span>
+            <span>M4 Cold Start</span>
+          </button>
+          <button
+            class="btn sound-pad"
+            data-sound="blowoff"
+            style="background: linear-gradient(135deg, #be123c, #fb7185)"
+          >
+            <span class="p-ico">💨</span>
+            <span>Turbo Blow-Off</span>
+          </button>
+          <button
+            class="btn sound-pad"
+            data-sound="lofi"
+            style="background: linear-gradient(135deg, #312e81, #6366f1)"
+          >
+            <span class="p-ico">🌧️</span>
+            <span>Seoul Rain Lo-Fi</span>
+          </button>
+          <button
+            class="btn sound-pad"
+            data-sound="victory"
+            style="
+              background: linear-gradient(135deg, #b45309, #fbbf24);
+              color: #090a14;
+            "
+          >
+            <span class="p-ico">🏆</span>
+            <span>Victory Fanfare</span>
+          </button>
+          <button
+            class="btn sound-pad"
+            data-sound="crackle"
+            style="background: linear-gradient(135deg, #9f1239, #f97316)"
+          >
+            <span class="p-ico">🔥</span>
+            <span>Exhaust Crackle</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+             6. VIP SEOUL BOARDING PASS / FUTURE FORECAST CARD
+             ====================================================================== -->
+      <section id="sec-pass" class="glass-card">
+        <span class="eyebrow" style="color: var(--cyan)"
+          >First-Class Ticket • Age 19 Edition</span
+        >
+        <h2 class="sec-title">VIP Seoul Future Pass ✈️</h2>
+
+        <div class="boarding-pass">
+          <div class="bp-route">
+            <div>
+              <span class="bp-code">PAST</span>
+              <span class="bp-city">Heartbreak Station</span>
+            </div>
+            <div class="bp-plane">✈️ ━━━▶</div>
+            <div style="text-align: right">
+              <span class="bp-code" style="color: var(--gold)">ICN • 19</span>
+              <span class="bp-city">Seoul Glow-Up Era</span>
+            </div>
+          </div>
+
+          <div id="forecastText" class="bp-reveal">
+            🎟️ Tap below to unlock your next chapter prediction—100% drama-free,
+            full of late-night laughs, big wins, and dream drives.
+          </div>
+
+          <button id="revealForecastBtn" class="btn btn-reveal-pass">
+            ✨ Unlock My Next Chapter Forecast
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Mobile Quick-Nav -->
+    <nav class="bottom-nav" aria-label="Quick Sections">
+      <a href="#sec-bmw" class="nav-link"><span>🏎️</span><span>3D M4</span></a>
+      <a href="#sec-kdrama" class="nav-link"
+        ><span>🎬</span><span>Ep. 16</span></a
+      >
+      <a href="#sec-game" class="nav-link"
+        ><span>💥</span><span>Red Flags</span></a
+      >
+      <a href="#sec-ost" class="nav-link"><span>🎹</span><span>OST</span></a>
+      <a href="#sec-pass" class="nav-link"
+        ><span>✈️</span><span>VIP Pass</span></a
+      >
+    </nav>
+
+    <script>
+      /* ==========================================================================
+           1. WEB AUDIO SYNTHESIZER (ZERO EXTERNAL MP3 URLS - NEVER BREAKS)
+           ========================================================================== */
+      let audioCtx = null;
+      let isMuted = false;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      }
+
+      function playToneSequence(
+        freqs,
+        type = "sine",
+        step = 0.13,
+        duration = 0.75,
+        vol = 0.15,
+      ) {
+        if (isMuted) return;
+        try {
+          ensureAudio();
+          const now = audioCtx.currentTime;
+          freqs.forEach((f, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            const t0 = now + i * step;
+            osc.frequency.setValueAtTime(f, t0);
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.linearRampToValueAtTime(vol, t0 + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + duration + 0.04);
+          });
+        } catch (e) {}
+      }
+
+      function playClapSound() {
+        if (isMuted) return;
+        try {
+          ensureAudio();
+          const now = audioCtx.currentTime;
+          const bufferSize = audioCtx.sampleRate * 0.14;
+          const buffer = audioCtx.createBuffer(
+            1,
+            bufferSize,
+            audioCtx.sampleRate,
+          );
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] =
+              (Math.random() * 2 - 1) *
+              Math.exp(-i / (audioCtx.sampleRate * 0.025));
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = 1400;
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.45, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start(now);
+        } catch (e) {}
+      }
+
+      function playM4ColdStart() {
+        if (isMuted) return;
+        try {
+          ensureAudio();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const sub = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = "sawtooth";
+          sub.type = "triangle";
+
+          osc.frequency.setValueAtTime(62, now);
+          osc.frequency.exponentialRampToValueAtTime(240, now + 0.35);
+          osc.frequency.exponentialRampToValueAtTime(92, now + 0.85);
+
+          sub.frequency.setValueAtTime(31, now);
+          sub.frequency.exponentialRampToValueAtTime(120, now + 0.35);
+          sub.frequency.exponentialRampToValueAtTime(46, now + 0.85);
+
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.linearRampToValueAtTime(0.2, now + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.88);
+
+          osc.connect(gain);
+          sub.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          sub.start(now);
+          osc.stop(now + 0.9);
+          sub.stop(now + 0.9);
+        } catch (e) {}
+      }
+
+      function playTurboBlowOff() {
+        if (isMuted) return;
+        try {
+          ensureAudio();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(2600, now);
+          osc.frequency.exponentialRampToValueAtTime(850, now + 0.28);
+
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } catch (e) {}
+      }
+
+      function playExhaustCrackle() {
+        if (isMuted) return;
+        try {
+          ensureAudio();
+          const now = audioCtx.currentTime;
+          [0, 0.08, 0.17, 0.27].forEach((offset, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "square";
+            osc.frequency.setValueAtTime(155 - i * 18, now + offset);
+            osc.frequency.exponentialRampToValueAtTime(
+              38,
+              now + offset + 0.065,
+            );
+            gain.gain.setValueAtTime(0.18, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.07);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.075);
+          });
+        } catch (e) {}
+      }
+
+      document
+        .getElementById("audioToggleBtn")
+        .addEventListener("click", () => {
+          isMuted = !isMuted;
+          document.getElementById("audioToggleBtn").textContent = isMuted
+            ? "🔇"
+            : "🔊";
+          if (!isMuted)
+            playToneSequence([523.25, 659.25, 783.99], "sine", 0.1, 0.5, 0.12);
+        });
+
+      /* ==========================================================================
+           2. FULL-SCREEN CONFETTI & FIREWORKS PARTICLE SYSTEM
+           ========================================================================== */
+      const fxCanvas = document.getElementById("fxCanvas");
+      const fxCtx = fxCanvas.getContext("2d");
+      let particles = [];
+
+      function resizeFx() {
+        fxCanvas.width = window.innerWidth;
+        fxCanvas.height = window.innerHeight;
+      }
+
+      function launchConfetti(x, y, count = 42) {
+        const palette = ["#00f0ff", "#ff2a5f", "#ffd166", "#b589ff", "#ffffff"];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6.5 + 2.2;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.2,
+            size: Math.random() * 5 + 3,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 12,
+            isStar: i % 3 === 0,
+          });
+        }
+      }
+
+      function launchFireworkShow() {
+        playToneSequence(
+          [523.25, 659.25, 783.99, 1046.5],
+          "triangle",
+          0.1,
+          0.85,
+          0.16,
+        );
+        const spots = [
+          [fxCanvas.width * 0.28, fxCanvas.height * 0.28],
+          [fxCanvas.width * 0.72, fxCanvas.height * 0.24],
+          [fxCanvas.width * 0.5, fxCanvas.height * 0.42],
+        ];
+        spots.forEach((pt, idx) => {
+          setTimeout(() => {
+            launchConfetti(pt[0], pt[1], 55);
+            playExhaustCrackle();
+          }, idx * 240);
+        });
+      }
+
+      function animateFx() {
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.14;
+          p.vx *= 0.985;
+          p.rot += p.vRot;
+          p.alpha -= 0.016;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          fxCtx.save();
+          fxCtx.globalAlpha = p.alpha;
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate((p.rot * Math.PI) / 180);
+          fxCtx.fillStyle = p.color;
+          if (p.isStar) {
+            fxCtx.beginPath();
+            fxCtx.arc(0, 0, p.size * 0.75, 0, Math.PI * 2);
+            fxCtx.fill();
+          } else {
+            fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          }
+          fxCtx.restore();
+        }
+        requestAnimationFrame(animateFx);
+      }
+
+      document
+        .getElementById("celebrateBtn")
+        .addEventListener("click", launchFireworkShow);
+
+      // Hero Vibe Chips
+      document.querySelectorAll(".vibe-chip").forEach((chip) => {
+        chip.addEventListener("click", (e) => {
+          document
+            .querySelectorAll(".vibe-chip")
+            .forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          playToneSequence([587.33, 739.99, 880], "sine", 0.09, 0.55, 0.13);
+          launchConfetti(e.clientX, e.clientY, 24);
+        });
+      });
+
+      /* ==========================================================================
+           3. INTERACTIVE 3D BMW M4 COMPETITION (THREE.JS WEBGL)
+           ========================================================================== */
+      const bmwCanvas = document.getElementById("bmw3dCanvas");
+      const bmwHudStatus = document.getElementById("bmwHudStatus");
+      const bmwSpeedText = document.getElementById("bmwSpeedText");
+
+      let scene, camera, renderer, carGroup, bodyPaintMat;
+      let wheels = [];
+      let angelEyeMeshes = [];
+      let tailLightMeshes = [];
+      let exhaustFlames = [];
+      let roadLines = [];
+      let speedStreaks = [];
+
+      let targetCamAzimuth = 0.62;
+      let currentCamAzimuth = 0.62;
+      let targetCamHeight = 1.55;
+      let currentCamHeight = 1.55;
+      let targetCamDist = 5.4;
+      let currentCamDist = 5.4;
+
+      let camMode = "cruise"; // 'cruise' | 'showroom' | 'low'
+      let headlightsOn = true;
+      let isBoosting = false;
+      let driftSpinTimer = 0;
+      let simSpeed = 124;
+
+      function init3DBmw() {
+        const container = bmwCanvas.parentElement;
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x060813);
+        scene.fog = new THREE.FogExp2(0x060813, 0.036);
+
+        camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 120);
+
+        renderer = new THREE.WebGLRenderer({
+          canvas: bmwCanvas,
+          antialias: true,
+          powerPreference: "high-performance",
+        });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        // Studio + Seoul Neon Lighting
+        const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e1b4b, 0.95);
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
+        keyLight.position.set(6, 10, 7);
+        scene.add(keyLight);
+
+        const cyanRimLight = new THREE.PointLight(0x00f0ff, 2.2, 18);
+        cyanRimLight.position.set(-4, 2.4, 3.5);
+        scene.add(cyanRimLight);
+
+        const coralRimLight = new THREE.PointLight(0xff2a5f, 2.0, 18);
+        coralRimLight.position.set(4.5, 2.2, -3.5);
+        scene.add(coralRimLight);
+
+        // Asphalt Highway Surface
+        const roadGeo = new THREE.PlaneGeometry(16, 90);
+        const roadMat = new THREE.MeshStandardMaterial({
+          color: 0x0b0f1d,
+          roughness: 0.45,
+          metalness: 0.35,
+        });
+        const road = new THREE.Mesh(roadGeo, roadMat);
+        road.rotation.x = -Math.PI / 2;
+        scene.add(road);
+
+        // Neon Highway Edge Rails
+        const railGeo = new THREE.BoxGeometry(0.08, 0.08, 90);
+        const cyanRailMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
+        const coralRailMat = new THREE.MeshBasicMaterial({ color: 0xff2a5f });
+
+        const leftRail = new THREE.Mesh(railGeo, cyanRailMat);
+        leftRail.position.set(-3.4, 0.04, 0);
+        scene.add(leftRail);
+
+        const rightRail = new THREE.Mesh(railGeo, coralRailMat);
+        rightRail.position.set(3.4, 0.04, 0);
+        scene.add(rightRail);
+
+        // Moving Dashed Center Lane Stripes
+        const dashGeo = new THREE.BoxGeometry(0.12, 0.02, 1.5);
+        const dashMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+        for (let z = -40; z <= 40; z += 4.5) {
+          const dash = new THREE.Mesh(dashGeo, dashMat);
+          dash.position.set(0, 0.015, z);
+          scene.add(dash);
+          roadLines.push(dash);
+        }
+
+        // Seoul Skyline & Namsan Tower Backdrop
+        buildSeoulBackdrop();
+
+        // Build Detailed 3D BMW M4 Competition Coupe
+        buildBmwM4Model();
+
+        // Speed Streaks around Car
+        const streakGeo = new THREE.BoxGeometry(0.03, 0.03, 1.4);
+        const streakMat = new THREE.MeshBasicMaterial({
+          color: 0x00f0ff,
+          transparent: true,
+          opacity: 0.55,
+        });
+        for (let i = 0; i < 18; i++) {
+          const s = new THREE.Mesh(streakGeo, streakMat);
+          s.position.set(
+            (Math.random() - 0.5) * 9,
+            Math.random() * 2.4 + 0.3,
+            (Math.random() - 0.5) * 35,
+          );
+          scene.add(s);
+          speedStreaks.push(s);
+        }
+
+        // Touch / Mouse 360 Orbit Drag on 3D Canvas
+        let isDragging = false;
+        let prevX = 0;
+        let prevY = 0;
+
+        bmwCanvas.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          prevX = e.clientX;
+          prevY = e.clientY;
+          targetCamAzimuth -= dx * 0.012;
+          targetCamHeight = Math.max(
+            0.75,
+            Math.min(3.4, targetCamHeight + dy * 0.01),
+          );
+        });
+
+        window.addEventListener("pointerup", () => {
+          isDragging = false;
+        });
+      }
+
+      function buildSeoulBackdrop() {
+        const skylineGroup = new THREE.Group();
+        const bldgMat = new THREE.MeshStandardMaterial({
+          color: 0x0f172a,
+          roughness: 0.7,
+        });
+
+        // Distant City Blocks
+        for (let i = 0; i < 24; i++) {
+          const bw = 1.4 + (i % 3) * 0.7;
+          const bh = 3.5 + ((i * 7) % 8);
+          const bGeo = new THREE.BoxGeometry(bw, bh, 1.6);
+          const bMesh = new THREE.Mesh(bGeo, bldgMat);
+          const side = i % 2 === 0 ? -1 : 1;
+          bMesh.position.set(
+            side * (9 + (i % 4) * 2.2),
+            bh / 2 - 0.2,
+            -26 + i * 2.1,
+          );
+          skylineGroup.add(bMesh);
+        }
+
+        // Namsan Seoul Tower Landmark
+        const towerBase = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.18, 0.35, 9, 12),
+          new THREE.MeshStandardMaterial({ color: 0x334155 }),
+        );
+        towerBase.position.set(-8.5, 4.5, -22);
+        skylineGroup.add(towerBase);
+
+        const obsDeck = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.75, 0.62, 0.85, 16),
+          new THREE.MeshBasicMaterial({ color: 0x00f0ff }),
+        );
+        obsDeck.position.set(-8.5, 7.6, -22);
+        skylineGroup.add(obsDeck);
+
+        const spire = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.04, 0.08, 3.2, 8),
+          new THREE.MeshBasicMaterial({ color: 0xff2a5f }),
+        );
+        spire.position.set(-8.5, 9.6, -22);
+        skylineGroup.add(spire);
+
+        scene.add(skylineGroup);
+      }
+
+      function buildBmwM4Model() {
+        carGroup = new THREE.Group();
+
+        // Metallic Clearcoat Paint Material (Default: Sao Paulo Yellow)
+        bodyPaintMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe5e619,
+          metalness: 0.55,
+          roughness: 0.22,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.1,
+        });
+
+        const carbonMat = new THREE.MeshStandardMaterial({
+          color: 0x111827,
+          metalness: 0.4,
+          roughness: 0.35,
+        });
+
+        const glassMat = new THREE.MeshPhysicalMaterial({
+          color: 0x050814,
+          metalness: 0.9,
+          roughness: 0.08,
+          transparent: true,
+          opacity: 0.88,
+        });
+
+        // Lower Sculpted Chassis
+        const lowerBody = new THREE.Mesh(
+          new THREE.BoxGeometry(1.94, 0.52, 4.45),
+          bodyPaintMat,
+        );
+        lowerBody.position.set(0, 0.54, 0);
+        carGroup.add(lowerBody);
+
+        // Muscular Front Hood Dome
+        const hood = new THREE.Mesh(
+          new THREE.BoxGeometry(1.86, 0.16, 1.55),
+          bodyPaintMat,
+        );
+        hood.position.set(0, 0.81, 1.32);
+        hood.rotation.x = 0.06;
+        carGroup.add(hood);
+
+        // Fastback Cabin & Carbon Roof
+        const cabin = new THREE.Mesh(
+          new THREE.BoxGeometry(1.56, 0.52, 2.05),
+          glassMat,
+        );
+        cabin.position.set(0, 1.02, -0.18);
+        carGroup.add(cabin);
+
+        const carbonRoof = new THREE.Mesh(
+          new THREE.BoxGeometry(1.48, 0.06, 1.55),
+          carbonMat,
+        );
+        carbonRoof.position.set(0, 1.29, -0.2);
+        carGroup.add(carbonRoof);
+
+        // Front Carbon Splitter & Rear Diffuser
+        const frontSplitter = new THREE.Mesh(
+          new THREE.BoxGeometry(1.98, 0.08, 0.35),
+          carbonMat,
+        );
+        frontSplitter.position.set(0, 0.3, 2.22);
+        carGroup.add(frontSplitter);
+
+        const rearSpoiler = new THREE.Mesh(
+          new THREE.BoxGeometry(1.72, 0.07, 0.24),
+          carbonMat,
+        );
+        rearSpoiler.position.set(0, 0.88, -2.18);
+        carGroup.add(rearSpoiler);
+
+        // Side Mirrors (M-Horn Style)
+        [-0.98, 0.98].forEach((mx) => {
+          const mirror = new THREE.Mesh(
+            new THREE.BoxGeometry(0.22, 0.11, 0.16),
+            carbonMat,
+          );
+          mirror.position.set(mx, 0.92, 0.58);
+          carGroup.add(mirror);
+        });
+
+        // Signature Vertical BMW M4 Kidney Grilles with Neon Cyan Trim
+        [-0.23, 0.23].forEach((gx) => {
+          const grilleFrame = new THREE.Mesh(
+            new THREE.BoxGeometry(0.36, 0.42, 0.08),
+            new THREE.MeshBasicMaterial({ color: 0x00f0ff }),
+          );
+          grilleFrame.position.set(gx, 0.54, 2.24);
+          carGroup.add(grilleFrame);
+
+          const grilleCore = new THREE.Mesh(
+            new THREE.BoxGeometry(0.3, 0.36, 0.09),
+            carbonMat,
+          );
+          grilleCore.position.set(gx, 0.54, 2.245);
+          carGroup.add(grilleCore);
+        });
+
+        // Iconic BMW Twin "Angel-Eye" DRL Headlight Rings
+        const angelMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
+        [-0.72, -0.54, 0.54, 0.72].forEach((hx) => {
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(0.068, 0.016, 10, 24),
+            angelMat,
+          );
+          ring.position.set(hx, 0.64, 2.24);
+          carGroup.add(ring);
+          angelEyeMeshes.push(ring);
+        });
+
+        // L-Shaped OLED Red Taillights
+        const tailMat = new THREE.MeshBasicMaterial({ color: 0xff1e56 });
+        [-0.68, 0.68].forEach((tx) => {
+          const tail = new THREE.Mesh(
+            new THREE.BoxGeometry(0.46, 0.11, 0.07),
+            tailMat,
+          );
+          tail.position.set(tx, 0.68, -2.23);
+          carGroup.add(tail);
+          tailLightMeshes.push(tail);
+        });
+
+        // Quad M-Sport Exhaust Pipes + Flame Cones
+        const pipeMat = new THREE.MeshStandardMaterial({
+          color: 0x94a3b8,
+          metalness: 0.9,
+          roughness: 0.2,
+        });
+        const flameMat = new THREE.MeshBasicMaterial({
+          color: 0x00f0ff,
+          transparent: true,
+          opacity: 0.0,
+        });
+        [-0.58, -0.42, 0.42, 0.58].forEach((px) => {
+          const pipe = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.055, 0.055, 0.2, 12),
+            pipeMat,
+          );
+          pipe.rotation.x = Math.PI / 2;
+          pipe.position.set(px, 0.32, -2.26);
+          carGroup.add(pipe);
+
+          const flame = new THREE.Mesh(
+            new THREE.ConeGeometry(0.07, 0.48, 10),
+            flameMat,
+          );
+          flame.rotation.x = -Math.PI / 2;
+          flame.position.set(px, 0.32, -2.52);
+          carGroup.add(flame);
+          exhaustFlames.push(flame);
+        });
+
+        // 4 M-Sport Spoked Wheels with Red Performance Brake Calipers
+        const wheelPositions = [
+          [-0.96, 0.38, 1.38],
+          [0.96, 0.38, 1.38],
+          [-0.96, 0.38, -1.38],
+          [0.96, 0.38, -1.38],
+        ];
+
+        wheelPositions.forEach(([wx, wy, wz]) => {
+          const wGroup = new THREE.Group();
+          wGroup.position.set(wx, wy, wz);
+
+          const tire = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.38, 0.38, 0.28, 24),
+            new THREE.MeshStandardMaterial({ color: 0x090b10, roughness: 0.8 }),
+          );
+          tire.rotation.z = Math.PI / 2;
+          wGroup.add(tire);
+
+          const rim = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.26, 0.26, 0.29, 16),
+            new THREE.MeshStandardMaterial({
+              color: 0xcbd5e1,
+              metalness: 0.85,
+              roughness: 0.2,
+            }),
+          );
+          rim.rotation.z = Math.PI / 2;
+          wGroup.add(rim);
+
+          // Red M-Brake Caliper
+          const caliper = new THREE.Mesh(
+            new THREE.BoxGeometry(0.3, 0.14, 0.14),
+            new THREE.MeshBasicMaterial({ color: 0xff2a5f }),
+          );
+          caliper.position.set(0, 0.08, 0.08);
+          wGroup.add(caliper);
+
+          carGroup.add(wGroup);
+          wheels.push(wGroup);
+        });
+
+        scene.add(carGroup);
+      }
+
+      function animate3DBmw() {
+        requestAnimationFrame(animate3DBmw);
+        if (!renderer || !scene || !camera) return;
+
+        // Speed & Boost Interpolation
+        const targetSpeed = isBoosting ? 268 : 124;
+        simSpeed += (targetSpeed - simSpeed) * 0.08;
+        bmwSpeedText.textContent = Math.round(simSpeed) + " KM/H";
+
+        const roadStep = simSpeed * 0.0032;
+
+        // Scroll Highway Dashes & Speed Streaks
+        roadLines.forEach((dash) => {
+          dash.position.z -= roadStep;
+          if (dash.position.z < -42) dash.position.z += 84;
+        });
+
+        speedStreaks.forEach((s) => {
+          s.position.z -= roadStep * (isBoosting ? 2.4 : 1.1);
+          s.visible = isBoosting || simSpeed > 150;
+          if (s.position.z < -22) s.position.z = 22;
+        });
+
+        // Spin 3D Wheels
+        wheels.forEach((w) => {
+          w.rotation.x += roadStep * 2.4;
+        });
+
+        // Subtle Engine Idle / Road Suspension Vibration
+        if (carGroup) {
+          carGroup.position.y =
+            Math.sin(Date.now() * 0.018) * (isBoosting ? 0.016 : 0.006);
+          if (driftSpinTimer > 0) {
+            carGroup.rotation.y += 0.12;
+            driftSpinTimer -= 0.02;
+            if (driftSpinTimer <= 0) {
+              carGroup.rotation.y = 0;
+              bmwHudStatus.textContent = "✨ Han River Night Cruise";
+            }
+          }
+        }
+
+        // Exhaust Flame Flicker on M-Boost
+        exhaustFlames.forEach((flame, idx) => {
+          if (isBoosting) {
+            flame.material.opacity = 0.72 + Math.random() * 0.28;
+            flame.material.color.setHex(idx % 2 === 0 ? 0x00f0ff : 0xff7b00);
+            flame.scale.set(1, 0.85 + Math.random() * 0.65, 1);
+          } else {
+            flame.material.opacity *= 0.82;
+          }
+        });
+
+        // Camera Preset Behavior
+        if (camMode === "showroom") {
+          targetCamAzimuth += 0.007;
+        }
+
+        currentCamAzimuth += (targetCamAzimuth - currentCamAzimuth) * 0.08;
+        currentCamHeight += (targetCamHeight - currentCamHeight) * 0.08;
+        currentCamDist += (targetCamDist - currentCamDist) * 0.08;
+
+        camera.position.x = Math.sin(currentCamAzimuth) * currentCamDist;
+        camera.position.z = Math.cos(currentCamAzimuth) * currentCamDist;
+        camera.position.y = currentCamHeight;
+        camera.lookAt(0, 0.68, 0.1);
+
+        renderer.render(scene, camera);
+      }
+
+      // Paint Swatch Controls
+      document.querySelectorAll(".swatch").forEach((sw) => {
+        sw.addEventListener("click", (e) => {
+          document
+            .querySelectorAll(".swatch")
+            .forEach((s) => s.classList.remove("active"));
+          sw.classList.add("active");
+          const hex = sw.dataset.color;
+          if (bodyPaintMat) bodyPaintMat.color.set(hex);
+          document.getElementById("paintNameLabel").textContent =
+            "🎨 " + sw.dataset.name;
+          playToneSequence([659.25, 880], "sine", 0.08, 0.45, 0.12);
+          launchConfetti(e.clientX, e.clientY, 18);
+        });
+      });
+
+      // Camera Presets
+      document.querySelectorAll(".cam-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".cam-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          camMode = btn.dataset.cam;
+          if (camMode === "cruise") {
+            targetCamAzimuth = 0.62;
+            targetCamHeight = 1.55;
+            targetCamDist = 5.4;
+            bmwHudStatus.textContent = "✨ Han River Night Cruise";
+          } else if (camMode === "showroom") {
+            targetCamHeight = 1.75;
+            targetCamDist = 5.6;
+            bmwHudStatus.textContent = "🔄 360° Studio Turntable";
+          } else if (camMode === "low") {
+            targetCamAzimuth = 0.36;
+            targetCamHeight = 0.85;
+            targetCamDist = 4.6;
+            bmwHudStatus.textContent = "🎬 Low Hero Cinema Angle";
+          }
+          playToneSequence([523.25, 783.99], "sine", 0.08, 0.4, 0.1);
+        });
+      });
+
+      // Angel Eyes Toggle
+      document.getElementById("btnHeadlights").addEventListener("click", () => {
+        headlightsOn = !headlightsOn;
+        angelEyeMeshes.forEach((m) => {
+          m.material.color.setHex(headlightsOn ? 0xe0f2fe : 0x1e293b);
+        });
+        bmwHudStatus.textContent = headlightsOn
+          ? "💡 Angel-Eye DRLs ON"
+          : "🌙 Stealth Night Spec";
+        playToneSequence(
+          headlightsOn ? [783.99, 1046.5] : [440, 329.63],
+          "sine",
+          0.08,
+          0.4,
+          0.12,
+        );
+      });
+
+      // Hold / Tap Twin-Turbo M-Boost
+      const btnMBoost = document.getElementById("btnMBoost");
+      function engageBoost() {
+        isBoosting = true;
+        btnMBoost.classList.add("boosting", "is-pressed");
+        bmwHudStatus.textContent = "🔥 TWIN-TURBO M-BOOST ENGAGED!";
+        playM4ColdStart();
+      }
+      function releaseBoost() {
+        if (!isBoosting) return;
+        isBoosting = false;
+        btnMBoost.classList.remove("boosting", "is-pressed");
+        bmwHudStatus.textContent = "✨ Han River Night Cruise";
+        playTurboBlowOff();
+      }
+
+      btnMBoost.addEventListener("pointerdown", engageBoost);
+      window.addEventListener("pointerup", releaseBoost);
+      window.addEventListener("pointercancel", releaseBoost);
+
+      // Drift Donut Spin
+      document
+        .getElementById("btnDriftDonut")
+        .addEventListener("click", (e) => {
+          driftSpinTimer = 1.05;
+          bmwHudStatus.textContent = "🌀 M-Sport Drift Donut!";
+          playExhaustCrackle();
+          launchConfetti(e.clientX, e.clientY, 26);
+        });
+
+      /* ==========================================================================
+           4. K-DRAMA EPISODE 16 DIRECTOR'S CUT & CLAPPERBOARD
+           ========================================================================== */
+      const episodes = [
+        {
+          tag: "SCENE 16 • TAKE 1",
+          quote:
+            '"The universe didn\'t take anything away—it just cleared the front seat for someone who actually deserves your smile."',
+          sub: "✨ Cue Seoul piano OST & step out like a Chaebol heiress.",
+          notes: [523.25, 659.25, 783.99, 1046.5],
+        },
+        {
+          tag: "SCENE 16 • TAKE 2",
+          quote:
+            '"Windows down past Namsan Tower, wind in your hair, and zero space in your life for anyone who made you doubt your worth."',
+          sub: "🗼 Midnight freedom feels better than any old memory.",
+          notes: [587.33, 739.99, 880, 1174.66],
+        },
+        {
+          tag: "SCENE 16 • TAKE 3",
+          quote:
+            "\"At 19, heartbreak isn't the ending—it's the plot twist right before your biggest glow-up season begins.\"",
+          sub: "⚡ Upgrade locked in: stronger, sharper, and unbothered.",
+          notes: [659.25, 830.61, 987.77, 1318.51],
+        },
+        {
+          tag: "SCENE 16 • TAKE 4",
+          quote:
+            '"Step into Gangnam, order the iced vanilla latte and strawberry cake, and celebrate being free to shine."',
+          sub: "🍓 Treat yourself like royalty today—director's orders!",
+          notes: [523.25, 659.25, 880, 1046.5],
+        },
+      ];
+
+      let currentEpIdx = 0;
+      const clapperArm = document.getElementById("clapperArm");
+      const clapSceneTag = document.getElementById("clapSceneTag");
+      const clapDialogue = document.getElementById("clapDialogue");
+      const clapAction = document.getElementById("clapAction");
+
+      function triggerClapperScene(idx, clientX, clientY) {
+        currentEpIdx = idx;
+        const ep = episodes[idx];
+
+        document.querySelectorAll(".ep-card").forEach((card, i) => {
+          card.classList.toggle("active", i === idx);
+        });
+
+        clapperArm.classList.remove("snap");
+        void clapperArm.offsetWidth;
+        clapperArm.classList.add("snap");
+
+        clapSceneTag.textContent = ep.tag;
+        clapDialogue.textContent = ep.quote;
+        clapAction.textContent = ep.sub;
+
+        playClapSound();
+        setTimeout(
+          () => playToneSequence(ep.notes, "sine", 0.12, 0.85, 0.14),
+          140,
+        );
+        if (clientX !== undefined) launchConfetti(clientX, clientY, 28);
+      }
+
+      document.getElementById("clapperBox").addEventListener("click", (e) => {
+        triggerClapperScene(
+          (currentEpIdx + 1) % episodes.length,
+          e.clientX,
+          e.clientY,
+        );
+      });
+
+      document.querySelectorAll(".ep-card").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          triggerClapperScene(
+            parseInt(card.dataset.ep, 10),
+            e.clientX,
+            e.clientY,
+          );
+        });
+      });
+
+      /* ==========================================================================
+           5. "RUN OVER THE RED FLAGS" STRESS-BUSTER MINI-GAME
+           ========================================================================== */
+      const rfCanvas = document.getElementById("redFlagCanvas");
+      const rfCtx = rfCanvas.getContext("2d");
+      const queenPointsEl = document.getElementById("queenPoints");
+
+      const redFlagLabels = [
+        "Red Flags 🚩",
+        "Overthinking 🌀",
+        "2 AM Tears 💧",
+        "Mixed Signals 📵",
+        "Bare Minimum 🥱",
+      ];
+      let carLane = 1; // 0 = left, 1 = center, 2 = right
+      let carVisualX = 0;
+      let obstacles = [];
+      let gameSparks = [];
+      let queenScore = 0;
+      let comboCount = 0;
+      let rfRoadScroll = 0;
+
+      function resizeRfCanvas() {
+        const rect = rfCanvas.parentElement.getBoundingClientRect();
+        rfCanvas.width = rect.width;
+        rfCanvas.height = rect.height;
+        carVisualX = getLaneX(carLane);
+      }
+
+      function getLaneX(lane) {
+        const w = rfCanvas.width;
+        return w * (0.2 + lane * 0.3);
+      }
+
+      function spawnObstacle() {
+        const lane = Math.floor(Math.random() * 3);
+        const label =
+          redFlagLabels[Math.floor(Math.random() * redFlagLabels.length)];
+        obstacles.push({
+          lane,
+          x: getLaneX(lane),
+          y: -28,
+          label,
+          speed: 2.6 + Math.min(queenScore / 800, 2.2),
+        });
+      }
+
+      function spawnGoldSparks(x, y) {
+        for (let i = 0; i < 20; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = Math.random() * 4.5 + 1.5;
+          gameSparks.push({
+            x,
+            y,
+            vx: Math.cos(a) * sp,
+            vy: Math.sin(a) * sp,
+            alpha: 1,
+            color: i % 2 === 0 ? "#ffd166" : "#00f0ff",
+          });
+        }
+      }
+
+      function animateRedFlagGame() {
+        const w = rfCanvas.width;
+        const h = rfCanvas.height;
+        rfCtx.clearRect(0, 0, w, h);
+
+        // Night Highway Background
+        rfCtx.fillStyle = "#080b18";
+        rfCtx.fillRect(0, 0, w, h);
+
+        // Lane Dividers
+        rfRoadScroll = (rfRoadScroll + 4) % 36;
+        rfCtx.strokeStyle = "rgba(0, 240, 255, 0.25)";
+        rfCtx.lineWidth = 2;
+        rfCtx.setLineDash([18, 18]);
+        rfCtx.lineDashOffset = -rfRoadScroll;
+        [0.35, 0.65].forEach((ratio) => {
+          rfCtx.beginPath();
+          rfCtx.moveTo(w * ratio, 0);
+          rfCtx.lineTo(w * ratio, h);
+          rfCtx.stroke();
+        });
+        rfCtx.setLineDash([]);
+
+        // Spawn Red Flag Blocks
+        if (obstacles.length < 3 && Math.random() < 0.032) {
+          spawnObstacle();
+        }
+
+        // Smooth Car Lane Steering
+        const targetX = getLaneX(carLane);
+        carVisualX += (targetX - carVisualX) * 0.22;
+        const carY = h - 42;
+
+        // Update & Draw Obstacles
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const ob = obstacles[i];
+          ob.y += ob.speed;
+
+          // Collision Check with Player M4 -> Smash into Gold Sparks!
+          if (Math.abs(ob.x - carVisualX) < 36 && Math.abs(ob.y - carY) < 28) {
+            comboCount++;
+            queenScore += 50 + comboCount * 10;
+            queenPointsEl.textContent = queenScore;
+            spawnGoldSparks(ob.x, ob.y);
+            playExhaustCrackle();
+            obstacles.splice(i, 1);
+            continue;
+          }
+
+          if (ob.y > h + 30) {
+            obstacles.splice(i, 1);
+            continue;
+          }
+
+          // Draw Neon Coral Red-Flag Pill
+          rfCtx.save();
+          rfCtx.fillStyle = "rgba(255, 42, 95, 0.22)";
+          rfCtx.strokeStyle = "#ff2a5f";
+          rfCtx.lineWidth = 1.6;
+          const boxW = Math.min(w * 0.28, 108);
+          rfCtx.beginPath();
+          rfCtx.roundRect(ob.x - boxW / 2, ob.y - 14, boxW, 28, 10);
+          rfCtx.fill();
+          rfCtx.stroke();
+
+          rfCtx.fillStyle = "#ffe4e6";
+          rfCtx.font = "bold 10px -apple-system, sans-serif";
+          rfCtx.textAlign = "center";
+          rfCtx.textBaseline = "middle";
+          rfCtx.fillText(ob.label, ob.x, ob.y);
+          rfCtx.restore();
+        }
+
+        // Draw Top-Down Glowing BMW M4 Coupe
+        rfCtx.save();
+        rfCtx.translate(carVisualX, carY);
+
+        // Headlight Beams
+        const beam = rfCtx.createLinearGradient(0, -18, 0, -78);
+        beam.addColorStop(0, "rgba(0, 240, 255, 0.45)");
+        beam.addColorStop(1, "rgba(0, 240, 255, 0)");
+        rfCtx.fillStyle = beam;
+        rfCtx.beginPath();
+        rfCtx.moveTo(-12, -20);
+        rfCtx.lineTo(-24, -78);
+        rfCtx.lineTo(24, -78);
+        rfCtx.lineTo(12, -20);
+        rfCtx.closePath();
+        rfCtx.fill();
+
+        // Car Chassis
+        rfCtx.fillStyle = "#00f0ff";
+        rfCtx.shadowBlur = 14;
+        rfCtx.shadowColor = "#00f0ff";
+        rfCtx.beginPath();
+        rfCtx.roundRect(-15, -24, 30, 48, 8);
+        rfCtx.fill();
+        rfCtx.shadowBlur = 0;
+
+        // Carbon Roof
+        rfCtx.fillStyle = "#090a14";
+        rfCtx.beginPath();
+        rfCtx.roundRect(-11, -8, 22, 22, 5);
+        rfCtx.fill();
+
+        // M-Stripes on Hood
+        rfCtx.fillStyle = "#0066b1";
+        rfCtx.fillRect(-5, -22, 3, 12);
+        rfCtx.fillStyle = "#ff2a5f";
+        rfCtx.fillRect(2, -22, 3, 12);
+        rfCtx.restore();
+
+        // Draw Gold Smash Sparks
+        for (let i = gameSparks.length - 1; i >= 0; i--) {
+          const sp = gameSparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.alpha -= 0.04;
+          if (sp.alpha <= 0) {
+            gameSparks.splice(i, 1);
+            continue;
+          }
+          rfCtx.save();
+          rfCtx.globalAlpha = sp.alpha;
+          rfCtx.fillStyle = sp.color;
+          rfCtx.beginPath();
+          rfCtx.arc(sp.x, sp.y, 3, 0, Math.PI * 2);
+          rfCtx.fill();
+          rfCtx.restore();
+        }
+
+        requestAnimationFrame(animateRedFlagGame);
+      }
+
+      document.getElementById("steerLeftBtn").addEventListener("click", () => {
+        carLane = Math.max(0, carLane - 1);
+        playToneSequence([523.25], "sine", 0.05, 0.2, 0.08);
+      });
+
+      document.getElementById("steerRightBtn").addEventListener("click", () => {
+        carLane = Math.min(2, carLane + 1);
+        playToneSequence([659.25], "sine", 0.05, 0.2, 0.08);
+      });
+
+      // Direct Tap / Swipe on Mini-Game Canvas
+      rfCanvas.addEventListener("pointerdown", (e) => {
+        const rect = rfCanvas.getBoundingClientRect();
+        const relX = e.clientX - rect.left;
+        if (relX < rect.width * 0.33) carLane = 0;
+        else if (relX < rect.width * 0.66) carLane = 1;
+        else carLane = 2;
+      });
+
+      /* ==========================================================================
+           6. SEOUL OST & M4 EXHAUST SOUNDBOARD
+           ========================================================================== */
+      const ostDisplay = document.getElementById("ostDisplay");
+      const soundMessages = {
+        piano:
+          '🎹 "Your Episode 16 soundtrack just started—and you look unstoppable."',
+        coldstart:
+          '🏎️ "473 HP twin-turbo awake! Leave every bad memory in the dust."',
+        blowoff:
+          '💨 "PSSSHH! Blowing off all mixed signals and yesterday\'s stress."',
+        lofi: '🌧️ "Late-night Seoul rain vibes—peaceful mind, glowing heart."',
+        victory:
+          '🏆 "19, fierce, and thriving—this whole year belongs to you!"',
+        crackle: '🔥 "M-Sport exhaust crackle! Too iconic to ever look back."',
+      };
+
+      document.querySelectorAll(".sound-pad").forEach((pad) => {
+        pad.addEventListener("click", (e) => {
+          const snd = pad.dataset.sound;
+          ostDisplay.textContent = soundMessages[snd] || "";
+          if (snd === "piano") {
+            playToneSequence(
+              [523.25, 659.25, 783.99, 987.77, 1046.5],
+              "sine",
+              0.13,
+              0.9,
+              0.15,
+            );
+          } else if (snd === "coldstart") {
+            playM4ColdStart();
+          } else if (snd === "blowoff") {
+            playTurboBlowOff();
+          } else if (snd === "lofi") {
+            playToneSequence(
+              [392.0, 493.88, 587.33, 739.99],
+              "triangle",
+              0.16,
+              1.0,
+              0.13,
+            );
+          } else if (snd === "victory") {
+            playToneSequence(
+              [523.25, 659.25, 783.99, 1046.5],
+              "triangle",
+              0.1,
+              0.8,
+              0.16,
+            );
+            launchConfetti(e.clientX, e.clientY, 32);
+          } else if (snd === "crackle") {
+            playExhaustCrackle();
+          }
+        });
+      });
+
+      /* ==========================================================================
+           7. VIP SEOUL BOARDING PASS / FUTURE FORECAST GENERATOR
+           ========================================================================== */
+      const forecasts = [
+        "🌟 Forecast: Within weeks, you'll laugh at what hurt today—surrounded by real friends, late-night drives, and your biggest glow-up yet.",
+        "🏎️ Forecast: Dream drives, clear skin, zero overthinking, and someone who treats you like the prize you actually are.",
+        "🎬 Forecast: Season 2 of your life opens with a major personal win—keep your head high, Queen of Seoul!",
+        "✨ Forecast: Every closed door was just redirecting you to a VIP upgrade. Get ready for your happiest chapter at 19!",
+      ];
+      let forecastIndex = 0;
+
+      document
+        .getElementById("revealForecastBtn")
+        .addEventListener("click", (e) => {
+          const forecastText = document.getElementById("forecastText");
+          forecastText.textContent =
+            forecasts[forecastIndex % forecasts.length];
+          forecastIndex++;
+          playToneSequence(
+            [587.33, 739.99, 880, 1174.66],
+            "sine",
+            0.1,
+            0.85,
+            0.15,
+          );
+          launchConfetti(e.clientX, e.clientY, 40);
+        });
+
+      /* ==========================================================================
+           INITIALIZE ALL ENGINES ON WINDOW LOAD
+           ========================================================================== */
+      window.addEventListener("resize", () => {
+        resizeFx();
+        resizeRfCanvas();
+        if (renderer && camera && bmwCanvas) {
+          const rect = bmwCanvas.parentElement.getBoundingClientRect();
+          camera.aspect = rect.width / rect.height;
+          camera.updateProjectionMatrix();
+          renderer.setSize(rect.width, rect.height);
+        }
+      });
+
+      window.onload = function () {
+        resizeFx();
+        animateFx();
+
+        init3DBmw();
+        animate3DBmw();
+
+        resizeRfCanvas();
+        animateRedFlagGame();
+      };
+    </script>
+  </body>
+</html>
